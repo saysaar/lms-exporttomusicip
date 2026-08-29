@@ -450,10 +450,15 @@ sub mapRatingToMip {
 	# values below threshold*20 (exclusive) export as 0, threshold*20 and above are stretched onto MIP 1-5
 	return convertRating($lmsRating) unless $threshold > 0 && $threshold < 5;
 
-	return 0 if $lmsRating < ($threshold * 20);
+	# The cut sits one half-star below the threshold, not exactly on it. Identical for anyone
+	# rating in half-steps; it only matters for the in-between values that the Alternative Play
+	# Count plugin's automatic rating produces, where an exact cut would let a single skip
+	# demotion drop a track below the line.
+	return 0 if $lmsRating <= ($threshold * 20) - 10;
 	my $lmsMin = $threshold * 20;
 	my $lmsRange = 100 - $lmsMin;
-	return 1 + int(($lmsRating - $lmsMin) / $lmsRange * 4 + 0.5);
+	my $mipRating = 1 + int(($lmsRating - $lmsMin) / $lmsRange * 4 + 0.5);
+	return $mipRating < 1 ? 1 : $mipRating;
 }
 
 *escape = \&URI::Escape::uri_escape_utf8;
