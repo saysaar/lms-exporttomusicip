@@ -452,7 +452,7 @@ sub mapRatingToMip {
 	return 0 if $lmsRating < ($threshold * 20);
 	my $lmsMin = $threshold * 20;
 	my $lmsRange = 100 - $lmsMin;
-	return int(($lmsRating - $lmsMin) / $lmsRange * 5 + 0.5) || 1;
+	return 1 + int(($lmsRating - $lmsMin) / $lmsRange * 4 + 0.5);
 }
 
 *escape = \&URI::Escape::uri_escape_utf8;
