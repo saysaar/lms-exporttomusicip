@@ -72,6 +72,9 @@ sub beforeRender {
 	# disable manual export if active export or lm scan
 	$paramRef->{'activelmsscan'} = 1 if (!Slim::Schema::hasLibrary() || Slim::Music::Import->stillScanning);
 	$paramRef->{'activemipexport'} = 1 if $prefs->get('ExportInProgress');
+
+	# only offer the APC option if the Alternative Play Count plugin is actually enabled
+	$paramRef->{'apcenabled'} = 1 if Slim::Utils::PluginManager->isEnabled('Plugins::AlternativePlayCount::Plugin');
 }
 
 1;

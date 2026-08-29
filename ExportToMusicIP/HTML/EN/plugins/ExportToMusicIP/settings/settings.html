@@ -39,6 +39,16 @@
 	[% END %]
 	<br>
 
+	[% IF apcenabled %]
+	[% WRAPPER setting title="PLUGIN_EXPORTTOMUSICIP_SETTINGS_USEAPCVALUES" desc="PLUGIN_EXPORTTOMUSICIP_SETTINGS_USEAPCVALUES_DESC" %]
+		<select class="stdedit" name="pref_useapcvalues" id="useapcvalues">
+			<option [% IF NOT prefs.useapcvalues %]selected [% END %]value="0">[% 'NO' | getstring %]</option>
+			<option [% IF prefs.useapcvalues %]selected [% END %]value="1">[% 'YES' | getstring %]</option>
+		</select>
+	[% END %]
+	<br>
+	[% END %]
+
 	[% WRAPPER setting title="PLUGIN_EXPORTTOMUSICIP_SETTINGS_MIP_RATING_THRESHOLD" desc="PLUGIN_EXPORTTOMUSICIP_SETTINGS_MIP_RATING_THRESHOLD_DESC" %]
 		<select class="stdedit" name="pref_mip_rating_threshold" id="mip_rating_threshold">
 			<option [% IF prefs.mip_rating_threshold == 0 %]selected [% END %]value="0">0 (disabled)</option>

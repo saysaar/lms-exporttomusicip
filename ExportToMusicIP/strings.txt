@@ -52,6 +52,12 @@ PLUGIN_EXPORTTOMUSICIP_SETTINGS_MUSICIP_LMSMUSICPATH
 PLUGIN_EXPORTTOMUSICIP_SETTINGS_MUSICIP_LMSMUSICPATH_DESC
 	EN	Path to main music directory in LMS, empty means same music path as in LMS
 
+PLUGIN_EXPORTTOMUSICIP_SETTINGS_USEAPCVALUES
+	EN	Use Alternative Play Count values
+
+PLUGIN_EXPORTTOMUSICIP_SETTINGS_USEAPCVALUES_DESC
+	EN	Export play count and date last played from the <i>Alternative Play Count</i> plugin instead of LMS's own values.<br><br>Use this if APC holds your real listening history - for example if it was restored from an APC backup, or if LMS's native counts were reset by a library rescan. Ratings are always taken from LMS and are not affected by this setting.<br>Default is no.
+
 PLUGIN_EXPORTTOMUSICIP_SETTINGS_MIP_RATING_THRESHOLD
 	EN	MIP rating threshold
 
