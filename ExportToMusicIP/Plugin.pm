@@ -112,7 +112,8 @@ sub initExport {
 		my $sql = "SELECT tracks_persistent.url, $table.playCount, $table.lastPlayed, tracks_persistent.rating FROM tracks_persistent,tracks";
 		$sql .= " left join alternativeplaycount on tracks.urlmd5 = alternativeplaycount.urlmd5" if ($apc_enabled && $prefs->get('useapcvalues'));
 		my $whereLastPlayed = ($apc_enabled && $prefs->get('useapcvalues')) ? "$table.lastPlayed" : 'tracks_persistent.lastPlayed';
-		$sql .= " where tracks_persistent.urlmd5 = tracks.urlmd5 and ifnull(tracks.remote,0) = 0 and ($whereLastPlayed is not null or tracks_persistent.rating > 0)";
+		$sql .= " where tracks_persistent.urlmd5 = tracks.urlmd5 and ifnull(tracks.remote,0) = 0";
+		$sql .= " and ($whereLastPlayed is not null or tracks_persistent.rating > 0)" unless $prefs->get('mip_unrated_as_one');
 
 		my $dbh = Slim::Schema->dbh;
 		my $sth = $dbh->prepare($sql);
