@@ -123,7 +123,7 @@ sub initExport {
 			while( $sth->fetch() ) {
 				my $thisTrack = {
 					'url' => $url,
-					'rating' => ($rating ? mapRatingToMip($rating) : 0),
+					'rating' => mapRatingToMip($rating),
 					'playcount' => $playCount,
 					'lastplayed' => $lastPlayed,
 				};
@@ -438,7 +438,7 @@ sub convertRating {
 }
 
 sub mapRatingToMip {
-	my $lmsRating = shift;
+	my $lmsRating = shift || 0;
 	my $threshold = $prefs->get('mip_rating_threshold') || 0;
 
 	# undocumented pref: export null/zero ratings and ratings < 10 as MIP 1 instead of 0
