@@ -202,7 +202,7 @@ sub handleTrack {
 	my $http = LWP::UserAgent->new;
 	$http->timeout($mip_timeout);
 
-	if ($rating && $rating > 0) {
+	if (defined $rating) {
 		my $response = $http->get("http://$mip_hostname:$mip_port/api/setRating?song=$url&rating=$rating");
 		if ($response->is_success) {
 			my $result = $response->content;
